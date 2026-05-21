@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda-Ecomarket</title>
+
+    <!--Conexion con los estilos-->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!--Menu de la pagina-->
+    <header class="header">
+        <div class="menu container">
+
+            <!--logo de la pagina-->
+            <img class="logo" id="inicio" src="https://i.redd.it/foafv7g1lrrf1.png" width="130" alt="100">
+
+            <!-- menu de navegacion de la pagina-->
+            <input type="checkbox" id="menu" />
+            <label for="menu" >
+                <!--Icono de menu de la pagina para dispositivos moviles-->
+                <img src="https://static.vecteezy.com/system/resources/previews/019/858/703/non_2x/menu-flat-color-outline-icon-free-png.png" class="menu-icono" alt="menu" width="30" height="30">
+            </label>
+
+            <nav class="navar">
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#ofertas">Ofertas</a></li>
+                    <li><a href="#productos">Productos</a></li>
+                    <li><a href="#testimonio">Testimonios</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+             </nav>
+
+             <!--Menu de compras-->
+                <div>
+                     <ul>
+                         <li class="submenu">
+                             <img id="img_canasta" src="https://cdn-icons-png.flaticon.com/512/1077/1077979.png" alt="canasta" width="30" height="30">
+                             <div id="canasta">
+                                <table id="lista_compras">
+                                    <thead>
+                                        <tr>
+                                             <th>Imagen</th>
+                                             <th>Nombre</th>
+                                             <th>Precio</th>
+                                         </tr>
+                                     </thead>
+                                     <tbody></tbody>
+                                 </table>
+                                 <br>
+                                 <!--Boton de Vaciar canasta-->
+                                 <a href="#" id="vaciar_canasta" class="btn-3">Vaciar Canasta de compras</a>
+                                 <br>
+                                 <br>
+                                 <!--Boton de comprar-->
+                                 <a href="#" id="comprar" class="btn-3">Comprar</a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+    <!--Inicio de la pagina-->
+        <div class="header-content container">
+            <div class="header-txt">
+                <span>Bienvenido a nuestra tienda</span>
+                <h1>Encuentra los mejores productos al mejor precio</h1>
+                <p id="texto_corto">Desde el año 2000, somos su proveedor de confianza.
+                <span id="texto_completo" style="display: none;">Un legado familiar dedicado a seleccionar lo mejor de la huerta. Frescura garantizada en frutas, verduras y legumbres, día tras día. La calidad de siempre: Años cultivando su confianza.</span>
+                </p>
+                <!--Botones "Explorar productos" y "Leer más"-->    
+                <div class="butons">
+                    <a href="#productos" class="btn-1">Explorar Productos</a>
+                    <a href="#" id="leer-mas" class="btn-1">leer más</a>
+                </div>
+            </div>
+            <div class="header-img">
+                    <img src= "https://png.pngtree.com/png-clipart/20241129/original/pngtree-the-fruit-and-vegetables-in-the-shopping-bag-png-image_17339934.png" alt=>
+            </div>
+        </div>
+    
+    </header>
+    
+    <!-- Secciones de Ofertas y descuentos -->
+    <h2 class="oferts-title container" id="ofertas">Ofertas y Descuentos</h2>
+    <section class="oferts container">
+        
+        <!--Cuadro 1 -->
+        <div class="ofert-1 b1">
+            <div class="ofert-txt">
+            <h3>La Cesta de la Abundancia: </h3>
+                <br>
+                <p id="texto-ofertas">Delivery gratuito en todas las compras superiores a S/50 soles. Aprovecha y lleva nuestros productos de la mejor calidad y al mejor precio..!!</p>
+                <br>
+            </div>
+        <div class="ofert-img">
+            <img src="https://static.vecteezy.com/system/resources/previews/037/762/044/non_2x/3d-delivery-man-character-deivering-package-with-a-scooter-free-png.png" alt="">
+        </div>
+        </div>
+
+        <!--Cuadro 2 -->
+        <div class="ofert-1 b2">
+            <div class="ofert-txt">
+            <h3>El Pack de la Semana Saludable:</h3>
+                <br>
+                <p id="texto-ofertas">Llevate una canasta con las frutas de tu preferencia <b>solo por esta semana </b></p>
+                <br>
+        </div>
+        <div class="ofert-img">
+            <img src="https://static.vecteezy.com/system/resources/previews/053/342/296/non_2x/fruit-bag-on-white-background-png.png" alt="">
+        </div>
+        </div>
+
+
+        <!--Cuadro 3 -->
+        <div class="ofert-1 b3">
+            <div class="ofert-txt">
+            <h3>Día de Mercado:</h3>
+            <br>
+            <p id="texto-ofertas">25% de descuento en las compras superiores a S/50 soles de cualquiera de nuestros productos <b>solo por esta semana </b></p>
+            <br>
+        </div>
+        <div class="ofert-img">
+            <img src="https://static.vecteezy.com/system/resources/previews/046/822/483/non_2x/a-vibrant-assortment-of-fresh-fruits-and-vegetables-isolated-on-a-transparent-background-free-png.png" alt="">
+        </div>
+        </div>
+
+    </section>
+    <!--Catalogo de prdouctos-->
+        <main class="products container">
+
+            <h2 id="productos">Productos</h2>
+        <nav class="nabvar">
+            
+            <!--Menu de Busqueda por categorias-->
+            <ul class="menu_horizontal">
+                <li><a href="#" class="btn-4" data-category="verduras">Verduras</a></li>
+                <li><a href="#" class="btn-4" data-category="frutas">Frutas</a></li>
+                <li><a href="#" class="btn-4" data-category="legumbres">Legumbres</a></li>
+                <li><a href="#" class="btn-4" data-category="all">Todos los productos</a></li>
+            </ul>
+        </nav>
+
+            <!--Productos De la pagina-->
+            <div class="box-container" id="lista-1">
+            
+
+                <!--Seccion verduras-->
+            <!--Producto 1-->
+                <div class="box verduras">
+                    <img src="https://static.vecteezy.com/system/resources/previews/035/647/874/non_2x/ai-generated-green-lettuce-isolated-on-transparent-background-fresh-lettuce-generative-ai-free-png.png" alt="">
+                    <div class="product-txt">
+                        <h3>Lechuga</h3>
+                        <p class="precio">$00.00</p>
+                        <a href="#" class="agregar_canasta btn-3" data-id="1">Agregar al carrito</a>
+                
+                    </div>
+                </div>
+            <!--Producto 2-->
+                <div class="box verduras">
+                    <img src="https://static.vecteezy.com/system/resources/previews/047/825/188/non_2x/tomatoes-isolated-on-a-transparent-background-free-png.png" alt="">
+                    <div class="product-txt">
+                        <h3>Tomate</h3>
+                        <p class="precio">$00.00</p>
+                        <a href="#" class="agregar_canasta btn-3" data-id="2">Agregar al carrito</a>
+                
+                    </div>
+                </div>
+                <!--Producto 3-->
+                <div class="box verduras">
+                    <img src="https://static.vecteezy.com/system/resources/previews/050/093/295/non_2x/four-fresh-potatoes-are-piled-together-highlighting-their-earthy-texture-and-creamy-surface-against-a-transparent-background-group-of-potatoes-isolated-transparent-background-free-png.png" alt="">
+                    <div class="product-txt">
+                        <h3>Papa</h3>
+                        <p class="precio">$00.00</p>
+                        <a href="#" class="agregar_canasta btn-3" data-id="3">Agregar al carrito</a>
+                
+                    </div>
+                </div>
+                <!--Producto 4-->
+                <div class="box verduras">
+                    <img src="https://static.vecteezy.com/system/resources/previews/037/210/390/non_2x/ai-generated-orange-carrots-on-transparent-background-ai-generated-free-png.png" alt="">
+                    <div class="product-txt">
+                        <h3>Zanahoria</h3>
+                        <p class="precio">$00.00</p>
+                        <a href="#" class="agregar_canasta btn-3" data-id="4">Agregar al carrito</a>
+                
+                    </div>
+                </div>
+                <!--Producto 5-->
+                <div class="box verduras">
+                    <img src="https://static.vecteezy.com/system/resources/previews/059/249/949/non_2x/fresh-red-onion-on-a-transparent-background-showcasing-its-vibrant-color-and-smooth-texture-for-culinary-use-fresh-red-onion-isolated-on-transparent-background-free-png.png" alt="">
+                    <div class="product-txt">
+                        <h3>Cebolla</h3>
+                        <p class="precio">$00.00</p>
+                        <a href="#" class="agregar_canasta btn-3" data-id="5">Agregar al carrito</a>
+                
+                    </div>
+                </div>
+
+                <!--Seccion Frutas-->
+
+            <!--Producto 6-->
+                <div class="box frutas">
+                    <img src="https://static.vecteezy.com/system/resources/previews/057/173/498/non_2x/fresh-whole-red-apple-with-sliced-pieces-and-green-leaf-showcasing-vibrant-colors-and-natural-freshness-fresh-whole-cut-half-and-slice-red-apple-isolated-on-transparent-background-free-png.png" alt="">
+                    <div class="product-txt">
+                        <h3>Manzana</h3>
+                        <p class="precio">$00.00</p>
+                        <a href="#" class="agregar_canasta btn-3" data-id="6">Agregar al carrito</a>
+                
+                    </div>
+                </div>
+
+            <!--Producto 7-->
+                <div class="box frutas">
+                    <img src="https://static.vecteezy.com/system/resources/previews/034/469/164/non_2x/realistic-banana-fruit-ai-generative-free-png.png" alt="">
+                    <div class="product-txt">
+                        <h3>Platano</h3>
+                        <p class="precio">$00.00</p>
+                        <a href="#" class="agregar_canasta btn-3" data-id="7">Agregar al carrito</a>
+                
+                    </div>
+                </div>
+
+            <!--Producto 8-->
+                <div class="box frutas">
+                    <img src="https://static.vecteezy.com/system/resources/previews/044/570/492/non_2x/watermelon-and-slice-on-transparent-background-free-png.png" alt="">
+                    <div class="product-txt">
+                        <h3>Sandia</h3>
+                        <p class="precio">$00.00</p>
+                        <a href="#" class="agregar_canasta btn-3" data-id="8">Agregar al carrito</a>
+                
+                    </div>
+                </div>
+            <!--Producto 9-->
+                <div class="box frutas">
+                    <img src="https://static.vecteezy.com/system/resources/previews/041/306/465/non_2x/ai-generated-realistic-fresh-orange-slice-free-png.png" alt="">
+                    <div class="product-txt">
+                        <h3>Naranja</h3>
+                        <p class="precio">$00.00</p>
+                        <a href="#" class="agregar_canasta btn-3" data-id="9">Agregar al carrito</a>
+                
+                    </div>
+                </div>
+            <!--Producto 10-->
+                <div class="box frutas">
+                    <img src="https://static.vecteezy.com/system/resources/previews/045/933/124/non_2x/stylish-isolated-pineapple-cut-outs-high-quality-images-free-png.png" alt="">
+                    <div class="product-txt">
+                        <h3>Piña</h3>
+                        <p class="precio">$00.00</p>
+                        <a href="#" class="agregar_canasta btn-3" data-id="10">Agregar al carrito</a>
+                
+                    </div>
+                </div>
+
+            <!--Seccion Legumbres-->
+
+                <!--Producto 11-->
+                <div class="box legumbres">
+                    <img src="https://static.vecteezy.com/system/resources/previews/058/072/427/non_2x/sack-of-dried-soybeans-for-healthy-cooking-and-nutritional-value-in-plant-based-meals-free-png.png" alt="">
+                    <div class="product-txt">
+                        <h3>Lentejas</h3>
+                        <p class="precio">$00.00</p>
+                        <a href="#" class="agregar_canasta btn-3" data-id="11">Agregar al carrito</a>
+                
+                    </div>
+                </div>
+                <!--Producto 12-->
+                <div class="box legumbres">
+                    <img src="https://static.vecteezy.com/system/resources/previews/070/217/288/non_2x/coffee-beans-in-a-sack-free-png.png" alt="">
+                    <div class="product-txt">
+                        <h3>Frijoles</h3>
+                        <p class="precio">$00.00</p>
+                        <a href="#" class="agregar_canasta btn-3" data-id="12">Agregar al carrito</a>
+                
+                    </div>
+                </div>
+                <!--Producto 13-->
+                <div class="box legumbres">
+                    <img src="https://static.vecteezy.com/system/resources/previews/058/072/447/non_2x/burlap-sack-filled-with-healthy-green-mung-beans-for-cooking-free-png.png" alt="">
+                    <div class="product-txt">
+                        <h3>Nombre del producto</h3>
+                        <p class="precio">$00.00</p>
+                        <a href="#" class="agregar_canasta btn-3" data-id="13">Agregar al carrito</a>
+                
+                    </div>
+                </div>
+                <!--Producto 14-->
+                <div class="box legumbres">
+                    <img src="https://static.vecteezy.com/system/resources/previews/055/532/333/non_2x/a-burlap-sack-overflowing-with-soybeans-isolated-on-a-transparent-background-showcasing-the-agricultural-produces-abundance-heap-of-soybeans-isolated-free-png.png" alt="">
+                    <div class="product-txt">
+                        <h3>Garbanzos</h3>
+                        <p class="precio">$00.00</p>
+                        <a href="#" class="agregar_canasta btn-3" data-id="14">Agregar al carrito</a>
+                
+                    </div>
+                </div>
+                <!--Producto 15-->
+                <div class="box legumbres">
+                    <img src="https://static.vecteezy.com/system/resources/previews/058/072/487/non_2x/burlap-sack-filled-with-healthy-oats-for-snacks-free-png.png" alt="">
+                    <div class="product-txt">
+                        <h3>Trigo</h3>
+                        <p class="precio">$00.00</p>
+                        <a href="#" class="agregar_canasta btn-3" data-id="15">Agregar al carrito</a>
+                
+                    </div>
+                </div>
+            </div>
+
+            <!--Boton Carga Más-->
+            <div class="btn-2" id="load-more">Cargar más</div>
+        </main>
+
+
+        <!--Testimonios de clientes-->
+        <section class="testimonials container">
+            <span id="testimonio">Testimonios</span>
+            <div class="testimonial-content">
+                <!--Testimonio 1-->
+                <div class="testimonial-1">
+                    <p>"Excelente servicio y productos de calidad. Muy recomendable."</p>
+                    <img src="https://static.vecteezy.com/system/resources/thumbnails/013/743/771/small/five-stars-rating-icon-png.png" alt="estrella_calificacion">
+                    <h3>Juan Perez</h3>
+                </div>
+                <!--Testimonio 2-->
+                <div class="testimonial-1">
+                    <p>"La atención al cliente es excepcional. Siempre dispuestos a ayudar."</p>
+                    <img src="https://static.vecteezy.com/system/resources/thumbnails/013/743/771/small/five-stars-rating-icon-png.png" alt="estrella_calificacion">
+                    <h3>Maria Lopez</h3>                    
+                </div>
+                <!--Testimonio 3-->
+                <div class="testimonial-1">
+                    <p>"Gran variedad de productos y precios competitivos. Volveré pronto."</p>
+                    <img src="https://static.vecteezy.com/system/resources/thumbnails/013/743/771/small/five-stars-rating-icon-png.png" alt="estrella_calificacion">
+                    <h3>Carlos Sanchez</h3>
+                </div>
+            </div>
+
+        </section>
+
+        <!--Pie de la pagina principal-->
+        <footer class="footer">
+    <div class="footer-content container">
+
+        <!-- Columna 1 -->
+        <div class="footer-box">
+            <h3>Categorias</h3>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#ofertas">Ofertas</a></li>
+                <li><a href="#productos">Productos</a></li>
+                <li><a href="#testimonio">Testimonios</a></li>
+            </ul>
+            <h3>¡TE ESPERAMOS!</h3>
+            <p>🏠 Av. Separadora Industrial 451 - Villa el salvador</p>
+        </div>
+
+        <!-- Columna 2 -->
+        <div class="footer-box">
+            <h3 id="contacto">CONTACTO</h3>
+            <ul>
+                <li>📱 999 023 233</li>
+                <li>📧 pedidos@ecotienda.pe</li>
+                <li><a href="#">Facebook</a></li>
+                <li><a href="#">Instagram</a></li>
+                <li><a href="#">LinkedIn</a></li>
+            </ul>
+        </div>
+
+        <!-- Columna 3 -->
+        <div class="footer-box">
+            <h3>FORMAS DE PAGO</h3>
+            <p>Aceptamos transferencias, depósitos bancarios, Yape y Plin</p>
+            <div class="pagos">
+                <img src="https://images.seeklogo.com/logo-png/25/1/bcp-logo-png_seeklogo-250951.png" alt="BCP" height="40">
+                <img src="https://logosenvector.com/logo/img/yape-bolivia-37328.png" alt="Yape" height="40">
+                <img src="https://logosenvector.com/logo/img/plin-interbank-4391.png" alt="Plin" height="40">
+            </div>
+        </div>
+
+    </div>
+</footer>
+
+<!--Conexion con el archivo JavaScript-->
+<script src="script.js"></script>    
+</body>
+</html>
