@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,7 +15,7 @@
         <div class="menu container">
 
             <!--logo de la pagina-->
-            <img class="logo" id="inicio" src="https://i.redd.it/foafv7g1lrrf1.png" width="130" alt="100">
+            <img class="logo" id="inicio" src="https://i.redd.it/foafv7g1lrrf1.png" width="130" alt="Logo de Ecomarket">
 
             <!-- menu de navegacion de la pagina-->
             <input type="checkbox" id="menu" />
@@ -46,9 +46,18 @@
                                              <th>Imagen</th>
                                              <th>Nombre</th>
                                              <th>Precio</th>
+                                             <th>Cantidad</th>
+                                             <th>Subtotal</th>
+                                             <th>Acción</th>
                                          </tr>
                                      </thead>
                                      <tbody></tbody>
+                                     <tfoot>
+                                         <tr>
+                                             <th colspan="4">Total:</th>
+                                             <th id="total_canasta">S/ 0.00</th>
+                                         </tr>
+                                     </tfoot>
                                  </table>
                                  <br>
                                  <!--Boton de Vaciar canasta-->
@@ -78,7 +87,7 @@
                 </div>
             </div>
             <div class="header-img">
-                    <img src= "https://png.pngtree.com/png-clipart/20241129/original/pngtree-the-fruit-and-vegetables-in-the-shopping-bag-png-image_17339934.png" alt=>
+                    <img src="\img\pngtree-the-fruit-and-vegetables-in-the-shopping-bag-png-image_17339934.png" alt="Bolsa con frutas y verduras">
             </div>
         </div>
     
@@ -93,7 +102,7 @@
             <div class="ofert-txt">
             <h3>La Cesta de la Abundancia: </h3>
                 <br>
-                <p id="texto-ofertas">Delivery gratuito en todas las compras superiores a S/50 soles. Aprovecha y lleva nuestros productos de la mejor calidad y al mejor precio..!!</p>
+                <p class="texto-ofertas">Delivery gratuito en todas las compras superiores a S/50 soles. Aprovecha y lleva nuestros productos de la mejor calidad y al mejor precio..!!</p>
                 <br>
             </div>
         <div class="ofert-img">
@@ -106,7 +115,7 @@
             <div class="ofert-txt">
             <h3>El Pack de la Semana Saludable:</h3>
                 <br>
-                <p id="texto-ofertas">Llevate una canasta con las frutas de tu preferencia <b>solo por esta semana </b></p>
+                <p class="texto-ofertas">Llevate una canasta con las frutas de tu preferencia <b>solo por esta semana </b></p>
                 <br>
         </div>
         <div class="ofert-img">
@@ -120,7 +129,7 @@
             <div class="ofert-txt">
             <h3>Día de Mercado:</h3>
             <br>
-            <p id="texto-ofertas">25% de descuento en las compras superiores a S/50 soles de cualquiera de nuestros productos <b>solo por esta semana </b></p>
+            <p class="texto-ofertas">25% de descuento en las compras superiores a S/50 soles de cualquiera de nuestros productos <b>solo por esta semana </b></p>
             <br>
         </div>
         <div class="ofert-img">
@@ -281,7 +290,7 @@
                 <div class="box legumbres">
                     <img src="https://static.vecteezy.com/system/resources/previews/058/072/447/non_2x/burlap-sack-filled-with-healthy-green-mung-beans-for-cooking-free-png.png" alt="">
                     <div class="product-txt">
-                        <h3>Nombre del producto</h3>
+                        <h3>Frijol mungo</h3>
                         <p class="precio">$00.00</p>
                         <a href="#" class="agregar_canasta btn-3" data-id="13">Agregar al carrito</a>
                 
