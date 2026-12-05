@@ -1,176 +1,226 @@
+// ECOMARKET - FUNCIONES PRINCIPALES
+// Los precios del catálogo están en $00.00. Se convierten a cero hasta que
+// se ingresen precios reales en el HTML.
+
 // BOTÓN "LEER MÁS"
-// Cuando el usuario hace clic en el botón con id "leer-mas"
-document.getElementById("leer-mas").addEventListener("click", function(e){
-    e.preventDefault(); // Evita que el enlace recargue la página
-    document.getElementById("texto_completo").style.display = "block"; // Muestra el texto oculto
-    this.style.display = "none"; // Oculta el botón después de hacer clic
-});
+const leerMasBtn = document.getElementById("leer-mas");
+const textoCompleto = document.getElementById("texto_completo");
 
-// BOTÓN "CARGAR MÁS"
+if (leerMasBtn && textoCompleto) {
+    leerMasBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        textoCompleto.style.display = "inline";
+        leerMasBtn.style.display = "none";
+    });
+}
 
-// Seleccionamos el botón "Cargar más"
-let loadMoreBtn = document.querySelector('#load-more');
-// Número de elementos que se mostrarán inicialmente
-let currentItem = 5;
-
-// Seleccionamos todos los productos (elementos con clase .box)
-const boxes = [...document.querySelectorAll('.box-container .box')];
-// Variable que almacena la categoría actual (por defecto "all")
+// CARGAR MÁS Y FILTRO DE CATEGORÍAS
+const loadMoreBtn = document.getElementById("load-more");
+const boxes = Array.from(document.querySelectorAll(".box-container .box"));
+const categoryButtons = document.querySelectorAll(".btn-4");
+const itemsPerPage = 5;
+let currentItem = itemsPerPage;
 let currentCategory = "all";
 
-// Evento al hacer clic en el botón "Cargar más"
-loadMoreBtn.onclick = () => {
-    // Filtra los elementos visibles según la categoría actual
+function getVisibleBoxes() {
+    return currentCategory === "all"
+        ? boxes
+        : boxes.filter(box => box.classList.contains(currentCategory));
+}
+
+function renderProducts() {
     const visibleBoxes = getVisibleBoxes();
 
-    // Muestra 5 elementos más cada vez que se hace clic
-    for (let i = currentItem; i < currentItem + 5; i++) {
-        if (visibleBoxes[i]) {
-            visibleBoxes[i].style.display = 'inline-block';
-        }
-    }
+    boxes.forEach(box => { box.style.display = "none"; });
+    visibleBoxes.forEach((box, index) => {
+        box.style.display = index < currentItem ? "block" : "none";
+    });
 
-    // Aumentamos el contador
-    currentItem += 5;
-
-    // Si ya no hay más productos para mostrar, se oculta el botón
-    if (currentItem >= visibleBoxes.length) {
-        loadMoreBtn.style.display = 'none';
-    }
-};
-
-// CANASTA DE COMPRAS
-
-// Seleccionamos los elementos principales del carrito
-const canasta = document.getElementById('canasta');
-const elementos1 = document.getElementById('lista-1'); // Lista de productos disponibles
-const lista = document.querySelector('#lista_compras tbody'); // Tabla donde se muestran los productos en la canasta
-const vaciarCanasta = document.getElementById("vaciar_canasta"); // Botón para vaciar la canasta
-
-// Llamamos a la función que carga todos los event listeners
-cargarEventListeners();
-
-function cargarEventListeners() {
-    // Cuando se hace clic en "Agregar a canasta"
-    elementos1.addEventListener('click', comprarElemento);
-
-    // Cuando se hace clic en la "X" de eliminar producto
-    canasta.addEventListener('click', eliminarElemento);
-
-    // Cuando se hace clic en el botón "Vaciar canasta"
-    vaciarCanasta.addEventListener('click', vaciarCarrito);
-}
-
-// AGREGAR ELEMENTO AL CANASTA
-
-function comprarElemento(e) {
-    e.preventDefault();
-
-    // Verifica si el clic proviene de un botón con la clase "agregar_canasta"
-    if (e.target.classList.contains('agregar_canasta')) {
-        // Selecciona el contenedor del producto
-        const elemento = e.target.parentElement.parentElement;
-
-        // Extrae la información del producto seleccionado
-        leerDatosElemento(elemento);
+    if (loadMoreBtn) {
+        loadMoreBtn.style.display =
+            visibleBoxes.length > currentItem ? "inline-block" : "none";
     }
 }
 
-// Extrae la información del producto y la guarda en un objeto
-function leerDatosElemento(elemento) {
-    const infoElemento = {
-        imagen: elemento.querySelector('img').src, // URL de la imagen
-        titulo: elemento.querySelector('h3').textContent, // Título del producto
-        precio: elemento.querySelector('.precio').textContent, // Precio
-        id: elemento.querySelector('.agregar_canasta').getAttribute('data-id') // ID único del producto
-    };
-
-    // Inserta el producto en la tabla del carrito
-    insertarCanasta(infoElemento);
+if (loadMoreBtn) {
+    loadMoreBtn.addEventListener("click", () => {
+        currentItem += itemsPerPage;
+        renderProducts();
+    });
 }
 
-// Inserta el producto dentro de la tabla del carrito
-function insertarCanasta(elemento) {
-    const row = document.createElement('tr');
-
-    // Estructura HTML de la fila con los datos del producto
-    row.innerHTML = `
-        <td>
-            <img src="${elemento.imagen}" width="100" height="100">
-        </td>
-        <td>${elemento.titulo}</td>
-        <td>${elemento.precio}</td>
-        <td>
-            <a href="#" class="borrar" data-id="${elemento.id}">X</a>
-        </td>
-    `;
-
-    lista.appendChild(row);
-}
-
-
-// ELIMINAR PRODUCTO DEL CARRITO
-function eliminarElemento(e) {
-    e.preventDefault();
-
-    // Si el clic fue en el enlace con clase "borrar"
-    if (e.target.classList.contains('borrar')) {
-        // Eliminamos la fila completa del producto
-        e.target.parentElement.parentElement.remove();
-    }
-}
-
-// VACIAR TODA LA CANASTA
-
-function vaciarCarrito() {
-    // Elimina todos los productos uno por uno del carrito
-    while (lista.firstChild) {
-        lista.removeChild(lista.firstChild);
-    }
-    // Evita recargar la página
-    return false;
-}
-
-// FILTRO DE CATEGORÍAS
-// (Verduras / Frutas / Legumbres)
-// Seleccionamos todos los botones de categoría
-const categoryButtons = document.querySelectorAll(".btn-4");
-
-// Recorremos cada botón y añadimos su evento
 categoryButtons.forEach(button => {
-    button.addEventListener("click", (e) => {
-        e.preventDefault();
-
-        // Obtenemos la categoría del botón (data-category)
-        const category = button.dataset.category;
-        currentCategory = category; // Actualiza la categoría actual
-        currentItem = 5; // Reiniciamos el contador
-
-        // Obtenemos los productos visibles según la categoría
-        const visibleBoxes = getVisibleBoxes();
-
-        // Ocultamos todos los productos
-        boxes.forEach(box => box.style.display = "none");
-
-        // Mostramos solo los primeros 5 productos de esa categoría
-        visibleBoxes.forEach((box, i) => {
-            if (i < 5) box.style.display = "inline-block";
-        });
-
-        // Mostramos o escondemos el botón "Cargar más" dependiendo de la cantidad
-        loadMoreBtn.style.display = visibleBoxes.length > 5 ? "inline-block" : "none";
+    button.addEventListener("click", event => {
+        event.preventDefault();
+        currentCategory = button.dataset.category || "all";
+        currentItem = itemsPerPage;
+        renderProducts();
     });
 });
 
+// CARRITO DE COMPRAS
+const canasta = document.getElementById("canasta");
+const listaProductos = document.getElementById("lista-1");
+const lista = document.querySelector("#lista_compras tbody");
+const vaciarCanastaBtn = document.getElementById("vaciar_canasta");
+const comprarBtn = document.getElementById("comprar");
+const totalCanasta = document.getElementById("total_canasta");
+const STORAGE_KEY = "ecomarket_carrito";
 
-// FUNCIÓN AUXILIAR
-// Devuelve los productos según la categoría seleccionada
-function getVisibleBoxes() {
-    // Si la categoría es "all", se devuelven todos los productos
-    if (currentCategory === "all") {
-        return boxes;
-    } else {
-        // Si no se filtran los que pertenecen a esa categoría
-        return boxes.filter(box => box.classList.contains(currentCategory));
+let carrito = [];
+
+function obtenerPrecio(texto) {
+    // Acepta precios como "S/ 12.50" o "$12.50".
+    const numero = Number(String(texto).replace(",", ".").replace(/[^\d.]/g, ""));
+    return Number.isFinite(numero) ? numero : 0;
+}
+
+function guardarCarrito() {
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(carrito));
+    } catch (error) {
+        console.warn("No se pudo guardar el carrito en este navegador.", error);
     }
 }
+
+function cargarCarrito() {
+    try {
+        const guardado = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        carrito = Array.isArray(guardado) ? guardado.filter(item =>
+            item && item.id && item.titulo && Number(item.cantidad) > 0
+        ) : [];
+    } catch (error) {
+        carrito = [];
+    }
+}
+
+function formatoMoneda(valor) {
+    return `S/ ${valor.toFixed(2)}`;
+}
+
+function dibujarCarrito() {
+    if (!lista) return;
+    lista.replaceChildren();
+
+    carrito.forEach(item => {
+        const fila = document.createElement("tr");
+
+        const celdaImagen = document.createElement("td");
+        const imagen = document.createElement("img");
+        imagen.src = item.imagen;
+        imagen.alt = item.titulo;
+        imagen.width = 65;
+        imagen.height = 65;
+        celdaImagen.appendChild(imagen);
+
+        const celdaNombre = document.createElement("td");
+        celdaNombre.textContent = item.titulo;
+
+        const celdaPrecio = document.createElement("td");
+        celdaPrecio.textContent = formatoMoneda(item.precio);
+
+        const celdaCantidad = document.createElement("td");
+        const cantidad = document.createElement("input");
+        cantidad.type = "number";
+        cantidad.min = "1";
+        cantidad.max = "99";
+        cantidad.value = item.cantidad;
+        cantidad.className = "cantidad-carrito";
+        cantidad.setAttribute("aria-label", `Cantidad de ${item.titulo}`);
+        cantidad.addEventListener("change", () => {
+            const nuevaCantidad = Math.max(1, Math.min(99, Number(cantidad.value) || 1));
+            item.cantidad = nuevaCantidad;
+            guardarCarrito();
+            dibujarCarrito();
+        });
+        celdaCantidad.appendChild(cantidad);
+
+        const celdaSubtotal = document.createElement("td");
+        celdaSubtotal.textContent = formatoMoneda(item.precio * item.cantidad);
+
+        const celdaAccion = document.createElement("td");
+        const eliminar = document.createElement("button");
+        eliminar.type = "button";
+        eliminar.className = "borrar";
+        eliminar.dataset.id = item.id;
+        eliminar.textContent = "X";
+        eliminar.setAttribute("aria-label", `Eliminar ${item.titulo}`);
+        celdaAccion.appendChild(eliminar);
+
+        [celdaImagen, celdaNombre, celdaPrecio, celdaCantidad,
+         celdaSubtotal, celdaAccion].forEach(celda => fila.appendChild(celda));
+        lista.appendChild(fila);
+    });
+
+    const total = carrito.reduce((suma, item) => suma + item.precio * item.cantidad, 0);
+    if (totalCanasta) totalCanasta.textContent = formatoMoneda(total);
+}
+
+function agregarProducto(elemento) {
+    const boton = elemento.querySelector(".agregar_canasta");
+    const producto = {
+        id: boton.dataset.id,
+        imagen: elemento.querySelector("img").src,
+        titulo: elemento.querySelector("h3").textContent.trim(),
+        precio: obtenerPrecio(elemento.querySelector(".precio").textContent)
+    };
+
+    const existente = carrito.find(item => item.id === producto.id);
+    if (existente) {
+        existente.cantidad = Math.min(99, existente.cantidad + 1);
+    } else {
+        carrito.push({ ...producto, cantidad: 1 });
+    }
+
+    guardarCarrito();
+    dibujarCarrito();
+}
+
+if (listaProductos) {
+    listaProductos.addEventListener("click", event => {
+        const boton = event.target.closest(".agregar_canasta");
+        if (!boton) return;
+        event.preventDefault();
+        const producto = boton.closest(".box");
+        if (producto) agregarProducto(producto);
+    });
+}
+
+if (canasta) {
+    canasta.addEventListener("click", event => {
+        const botonEliminar = event.target.closest(".borrar");
+        if (!botonEliminar) return;
+        const id = botonEliminar.dataset.id;
+        carrito = carrito.filter(item => item.id !== id);
+        guardarCarrito();
+        dibujarCarrito();
+    });
+}
+
+if (vaciarCanastaBtn) {
+    vaciarCanastaBtn.addEventListener("click", event => {
+        event.preventDefault();
+        carrito = [];
+        guardarCarrito();
+        dibujarCarrito();
+    });
+}
+
+// El botón confirma el pedido de manera demostrativa.
+// No procesa pagos ni envía pedidos a un servidor.
+if (comprarBtn) {
+    comprarBtn.addEventListener("click", event => {
+        event.preventDefault();
+        if (carrito.length === 0) {
+            alert("Tu carrito está vacío. Agrega productos antes de comprar.");
+            return;
+        }
+        const total = carrito.reduce((suma, item) => suma + item.precio * item.cantidad, 0);
+        alert(`Pedido preparado. Total: ${formatoMoneda(total)}. Esta demostración no procesa pagos.`);
+    });
+}
+
+// Inicialización
+cargarCarrito();
+dibujarCarrito();
+renderProducts();
